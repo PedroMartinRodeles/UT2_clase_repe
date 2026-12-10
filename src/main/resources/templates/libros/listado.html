@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Biblioteca Digital - Catálogo</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h1>📚 Biblioteca Digital</h1>
+    <h2 th:text="${soloDisponibles} ? 'Libros Disponibles' : 'Catálogo de Libros'"></h2>
+
+    <p th:if="${param.error != null}" class="badge danger">
+        No se ha encontrado ningún libro con ese identificador.
+    </p>
+
+    <form th:action="@{/libros/buscar}" method="get">
+        <input type="text" name="titulo" placeholder="Buscar por título...">
+        <input type="text" name="autor" placeholder="Buscar por autor...">
+        <button type="submit" class="btn">Buscar</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>ISBN</th>
+            <th>Disponible</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="libro : ${libros}">
+            <td th:text="${libro.id}"></td>
+            <td th:text="${libro.titulo}"></td>
+            <td th:text="${libro.autor}"></td>
+            <td th:text="${libro.isbn}"></td>
+            <td>
+                <span th:if="${libro.disponible}" class="badge success">Disponible</span>
+                <span th:unless="${libro.disponible}" class="badge danger">Prestado</span>
+            </td>
+            <td>
+                <a th:href="@{/libros/{id}(id=${libro.id})}" class="btn">Ver Detalle</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p class="info">Total de libros: <strong th:text="${totalLibros}"></strong></p>
+    <p><a th:href="@{/informes/catalogo}" class="btn">📄 Informe del catálogo</a></p>
+</div>
+</body>
+</html>
